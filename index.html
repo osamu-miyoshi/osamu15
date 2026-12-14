@@ -77,7 +77,7 @@ textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;color:v
  </div>
 
  <div class="card">
-  <h2>朝の数値</h2>
+  <h2>朝の数値</h2><span class="mu" id="mHint"></span>
   <div class="g3">
    <label class="f">体重kg<input type="number" inputmode="decimal" step="0.05" id="weight"></label>
    <label class="f">体脂肪%<input type="number" inputmode="decimal" step="0.1" id="fat"></label>
@@ -206,6 +206,8 @@ $("copySum").onclick=async()=>{const d=db.days[key(cur)]||{},t=tot(d);
 function renderToday(){const k=key(cur),d=db.days[k]||{items:[],checks:{}},t0=T0();
  $("dLabel").textContent=(+cur===+t0?"今日 ":"")+md(cur)+"（"+"日月火水木金土"[cur.getDay()]+"）";
  FIELDS.forEach(f=>{if(document.activeElement!==$(f))$(f).value=d[f]??""});
+ const prevK=Object.keys(db.days).sort().filter(x=>x<k&&db.days[x].weight!=null).pop();FIELDS.forEach(f=>{const p=prevK&&db.days[prevK][f];$(f).placeholder=p!=null&&p!==false?"前回 "+p:""});
+ $("mHint").textContent=d.weight!=null?"":prevK?"この日の計測はまだです。うすい数字は前回（"+md(parse(prevK))+"）の値です。◀で前の日を見られます。":"";
  const w=d.weight??lastOf("weight"),f=d.fat??lastOf("fat");
  $("sW").textContent=w!=null?w.toFixed(1)+"kg":"—";$("sWg").textContent=w==null?"70kgまで":w<=70?"70kg達成！":"70kgまで あと"+(w-70).toFixed(1)+"kg";
  $("sF").textContent=f!=null?f.toFixed(1)+"%":"—";$("sFg").textContent=f==null?"15%まで":f<=15?"15%達成！":"15%まで あと"+(f-15).toFixed(1)+"pt";
