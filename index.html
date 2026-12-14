@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>15%チャレンジ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="15%チャレンジ">
+<meta name="theme-color" content="#1f6f6a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0f1a1c);--sf:light-dark(#fff,#16252a);--ink:light-dark(#14262b,#e6eeec);--mu:light-dark(#5d6e72,#97a9ab);--ln:light-dark(#d9e1e0,#2a3d42);--te:light-dark(#1f6f6a,#5fbfb5);--ts:light-dark(#dcefec,#1d3a3a);--go:light-dark(#b98a2e,#e0b65c);--gs:light-dark(#f6ecd6,#3a3020);--ok:light-dark(#2e7d4f,#6cc28f);--wa:light-dark(#b4621b,#e3995a);--bd:light-dark(#b33a3a,#e57878)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 90px)}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);color:var(--mu)}
+.mu{color:var(--mu);font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{background:var(--bg);border-radius:12px;padding:10px 12px}
+.st b{display:block;font-size:24px;line-height:1.2}
+.st span{font-size:12px;color:var(--mu)}
+.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--te)}.bar i.ov{background:var(--wa)}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px;width:100%}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);padding:8px 10px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+.pri{background:var(--te);color:#fff;border:0;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs button{flex:none;font-size:14px}.tabs button.on{background:var(--te);color:#fff;border-color:var(--te)}
+.foods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.foods button{text-align:left;font-size:14px;line-height:1.3}.foods small{display:block;color:var(--mu);font-size:12px}
+.foods button.bad{border-color:color-mix(in srgb,var(--wa) 50%,var(--ln))}
+.items{display:flex;flex-direction:column;gap:6px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.it button{min-height:36px;padding:4px 10px;font-size:13px}
+.ck{display:flex;flex-direction:column;gap:8px}
+.ck label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);font-size:15px}
+.ck label.on{background:var(--ts);border-color:var(--te)}.ck input{width:22px;height:22px;accent-color:var(--te);flex:none}
+.ck small{color:var(--mu);font-size:12px;display:block}
+.big{font-size:46px;font-weight:800;line-height:1;color:var(--te)}
+.ice{background:var(--gs);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ice button{background:var(--go);color:#1b1404;border:0;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:11px;color:var(--mu);text-align:center}
+.cal .c{aspect-ratio:1;border-radius:9px;background:var(--bg);border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--mu)}
+.cal .c b{font-size:13px;color:var(--ink)}
+.c.l1{background:var(--gs)}.c.l2{background:color-mix(in srgb,var(--go) 45%,var(--sf))}.c.l3{background:var(--go)}.c.l3,.c.l3 b{color:#1b1404}.c.td{outline:2px solid var(--te)}.c.fu{opacity:.35}
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;align-items:end;height:130px}
+.wk div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--mu);gap:3px}
+.wk i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--te)}.wk .now i{background:var(--go)}.wk b{font-size:12px;color:var(--ink)}
+svg text{font-size:11px;fill:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{border:0;background:none;font-size:13px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
+nav button b{font-size:20px}nav button.on{color:var(--te);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);transform:translateX(-50%);background:var(--go);color:#1b1404;font-weight:700;padding:10px 20px;border-radius:999px;box-shadow:0 6px 20px #0003;z-index:9;white-space:nowrap}
+textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main>
+<header class="row"><h1>15%チャレンジ</h1><span class="chip" style="color:var(--go);border-color:var(--go)">目標 体脂肪15%・70kg</span></header>
+
+<section id="v-today">
+ <div class="card">
+  <div class="row"><h2 id="dLabel">今日</h2><span style="display:flex;gap:6px"><button id="prev" aria-label="前の日">◀</button><button id="next" aria-label="次の日">▶</button></span></div>
+  <div class="g2">
+   <div class="st"><span>体重</span><b class="num" id="sW">—</b><span id="sWg">70kgまで</span></div>
+   <div class="st"><span>体脂肪率</span><b class="num" id="sF">—</b><span id="sFg">15%まで</span></div>
+  </div>
+  <div class="row"><span class="chip" id="gym">体調を入れるとジムの日か判定します</span><span class="chip" id="starsToday">⭐0</span></div>
+ </div>
+
+ <div class="card">
+  <h2>朝の数値</h2>
+  <div class="g3">
+   <label class="f">体重kg<input type="number" inputmode="decimal" step="0.05" id="weight"></label>
+   <label class="f">体脂肪%<input type="number" inputmode="decimal" step="0.1" id="fat"></label>
+   <label class="f">筋肉kg<input type="number" inputmode="decimal" step="0.05" id="muscle"></label>
+   <label class="f">HRV<input type="number" inputmode="numeric" id="hrv"></label>
+   <label class="f">安静時心拍<input type="number" inputmode="numeric" id="rhr"></label>
+   <label class="f">睡眠 時間<input type="number" inputmode="decimal" step="0.1" id="sleep"></label>
+   <label class="f">歩数<input type="number" inputmode="numeric" step="100" id="steps"></label>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="row"><h2>食べたもの</h2><span class="mu num" id="tot"></span></div>
+  <div class="g3">
+   <div class="st"><span>カロリー</span><b class="num" id="tK">0</b><div class="bar"><i id="bK"></i></div><span>目標1,800</span></div>
+   <div class="st"><span>たんぱく質</span><b class="num" id="tP">0g</b><div class="bar"><i id="bP"></i></div><span>目標120〜130g</span></div>
+   <div class="st"><span>糖質</span><b class="num" id="tC">0g</b><div class="bar"><i id="bC"></i></div><span>目安110〜130g</span></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="foods" id="foods"></div>
+  <details><summary class="mu">その他を自分で入れる</summary>
+   <div class="g3" style="margin-top:8px">
+    <label class="f" style="grid-column:1/-1">名前<input id="cN" placeholder="例：焼き鳥5本"></label>
+    <label class="f">kcal<input type="number" inputmode="numeric" id="cK"></label>
+    <label class="f">たんぱく質g<input type="number" inputmode="numeric" id="cP"></label>
+    <label class="f">糖質g<input type="number" inputmode="numeric" id="cC"></label>
+   </div>
+   <button class="pri" id="cAdd" style="margin-top:8px;width:100%">追加する</button>
+  </details>
+  <div class="items" id="items"></div>
+ </div>
+
+ <div class="card">
+  <h2>今日の⭐チェック</h2>
+  <div class="ck" id="checks"></div>
+  <div class="ice"><span style="flex:1 1 200px"><b>週1回のご褒美アイス</b><br><span class="mu" id="iceT"></span></span><button id="iceB">🍨 今日アイスを食べる</button></div>
+  <button id="copySum">Claudeに送る今日のまとめをコピー</button>
+ </div>
+</section>
+
+<section id="v-stamp" hidden>
+ <div class="card">
+  <div class="row"><h2>⭐スタンプ帳</h2><span class="chip" id="lv"></span></div>
+  <div class="g3">
+   <div class="st"><span>今日</span><b class="num" id="kT">0</b><span>⭐/8</span></div>
+   <div class="st"><span>合計</span><b class="num" id="kA">0</b><span id="kN"></span></div>
+   <div class="st"><span>記録の連続</span><b class="num" id="kS">0日</b><span>1項目でもOK</span></div>
+  </div>
+  <div class="cal" id="cal"></div>
+ </div>
+ <div class="card">
+  <div class="row"><h2>週間スコア</h2><span class="mu" id="wR"></span></div>
+  <div class="row" style="justify-content:flex-start;gap:16px;align-items:flex-end"><span><span class="big num" id="wN">—</span><span class="mu"> / 100</span></span><span><b id="wD"></b><br><span class="mu" id="wC"></span></span></div>
+  <div class="wk" id="wk"></div>
+ </div>
+</section>
+
+<section id="v-graph" hidden>
+ <div class="card"><h2>体重と体脂肪率</h2><svg id="gW" width="100%" height="220" role="img" aria-label="体重と体脂肪率の推移"></svg><span class="mu">緑：体重（左）　金：体脂肪率（右）　点線：目標</span></div>
+ <div class="card"><h2>カロリー（14日）</h2><svg id="gK" width="100%" height="190" role="img" aria-label="直近14日のカロリー"></svg></div>
+ <div class="card"><h2>データの保存</h2>
+  <span class="mu">記録はこのiPhoneの中に保存されます。機種変更や念のための控えに、ときどきコピーしてメモ帳などに残してください。</span>
+  <div class="g2"><button id="exp">全データをコピー</button><button id="imp">貼り付けて復元</button></div>
+  <textarea id="io" placeholder="復元するときは、コピーしたデータをここに貼り付けてから「貼り付けて復元」"></textarea>
+ </div>
+</section>
+</main>
+<nav><button class="on" data-v="today"><b>📝</b>今日</button><button data-v="stamp"><b>⭐</b>スタンプ</button><button data-v="graph"><b>📈</b>グラフ</button></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const SEED={};const FOODS={
+ "朝":[["黄金の朝食",615,40,60,0,"gold"],["プロテイン",120,20,5],["ゆで卵2個",150,12,1],["納豆＋卵",170,14,6],["おにぎり1個",180,3,40],["パン・菓子パン",350,8,50,1]],
+ "昼":[["定食（ご飯少なめ）",650,30,70],["サラダチキン",110,24,0],["寿司5貫",250,15,35],["牛丼 並",650,22,90],["ラーメン・麺類",750,25,90],["パスタ",650,20,85]],
+ "夜":[["焼き魚・刺身＋野菜",400,35,10],["鍋（ご飯なし）",450,35,15],["焼肉 200g",800,40,10],["ハンバーグ",500,34,15],["ご飯 小盛り",190,3,44],["ラーメン",800,25,90]],
+ "間食":[["ナッツ1袋",180,6,5],["アイス",250,4,30,1,"ice"],["チョコ",165,2,17,1],["スナック菓子",300,3,32,1],["揚げ物1個",100,6,7,1],["甘い飲み物",150,0,38,1]]};
+const CK=[["lunch","昼はルールどおり","ご飯少なめ・麺や菓子パンなし"],["body3","自重3分","スクワット・腕立て・プランク"],["gym","ジム or 歩く日を守った","判定どおりに動いた"],["sleep","22時台に寝た","前の夜"]];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db={days:{}};
+try{db=JSON.parse(localStorage.getItem("osamu15"))||{days:{}}}catch(e){}
+if(!db.seeded){for(const[k,v]of Object.entries(SEED)){if(!db.days[k])db.days[k]={...v,items:[],checks:{}}}db.seeded=1}
+const save=()=>{try{localStorage.setItem("osamu15",JSON.stringify(db))}catch(e){toast("保存できませんでした")}};
+save();
+const T0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+let cur=T0(),tab="朝";
+const day=(k)=>db.days[k]||(db.days[k]={items:[],checks:{}});
+function tot(d){if(!d)return{k:0,p:0,c:0};if(d.items&&d.items.length){let k=0,p=0,c=0;d.items.forEach(i=>{k+=i.k;p+=i.p;c+=i.c});return{k,p,c}}return{k:d.kcal||0,p:d.protein||0,c:d.carbs||0}}
+function has(d){return !!d&&(d.weight!=null||d.steps!=null||d.hrv!=null||(d.items&&d.items.length)||d.kcal)}
+function stars(d){if(!has(d))return 0;const c=d.checks||{},t=tot(d),its=d.items||[];
+ const gold=d.gold||its.some(i=>i.t==="gold");
+ const bad=d.bad&&!its.length||its.some(i=>i.b&&!(i.t==="ice"&&d.ice));
+ const ate=its.length||d.kcal;
+ return [gold,c.lunch,ate&&!bad,t.p>=120,c.body3,c.gym,(d.steps||0)>=8000,c.sleep].filter(Boolean).length}
+function gymGo(d){if(d.hrv!=null&&d.hrv>=30)return true;return d.rhr!=null&&d.rhr<=75&&(d.sleep||0)>=6}
+const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+let tt;function toast(s){const e=$("toast");e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2400)}
+function change(fn){const k=key(cur),b=stars(db.days[k]);fn(day(k));save();const a=stars(db.days[k]);if(a>b)toast("⭐ +"+(a-b)+"　今日 "+a+"個");renderAll()}
+const lastOf=f=>{const ks=Object.keys(db.days).sort().filter(k=>db.days[k][f]!=null);return ks.length?db.days[ks[ks.length-1]][f]:null};
+
+/* today */
+const FIELDS=["weight","fat","muscle","hrv","rhr","sleep","steps"];
+FIELDS.forEach(f=>$(f).addEventListener("change",e=>{const v=parseFloat(e.target.value);change(d=>{if(isNaN(v))delete d[f];else d[f]=v})}));
+$("tabs").innerHTML=Object.keys(FOODS).map(t=>`<button data-t="${t}">${t}</button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;renderFoods()}});
+function renderFoods(){[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ $("foods").innerHTML=FOODS[tab].map((f,i)=>`<button class="${f[4]?"bad":""}" data-i="${i}">${esc(f[0])}<small>${f[1]}kcal・P${f[2]}・糖${f[3]}</small></button>`).join("")}
+$("foods").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const f=FOODS[tab][+b.dataset.i];
+ change(d=>{d.items.push({n:f[0],k:f[1],p:f[2],c:f[3],b:f[4]||0,t:f[5]||"",m:tab})});toast("＋ "+f[0])});
+$("cAdd").addEventListener("click",()=>{const n=$("cN").value.trim()||"その他",k=+$("cK").value||0;if(!k){toast("kcalを入れてください");return}
+ change(d=>d.items.push({n,k,p:+$("cP").value||0,c:+$("cC").value||0,b:0,t:"",m:tab}));["cN","cK","cP","cC"].forEach(i=>$(i).value="")});
+$("items").addEventListener("click",e=>{const b=e.target.closest("button");if(b)change(d=>d.items.splice(+b.dataset.i,1))});
+$("checks").innerHTML=CK.map(([id,t,s])=>`<label id="l_${id}"><input type="checkbox" id="c_${id}"><span>${t}<small>${s}</small></span></label>`).join("");
+CK.forEach(([id])=>$("c_"+id).addEventListener("change",e=>change(d=>d.checks[id]=e.target.checked)));
+$("prev").onclick=()=>{cur.setDate(cur.getDate()-1);renderAll()};
+$("next").onclick=()=>{if(cur<T0()){cur.setDate(cur.getDate()+1);renderAll()}};
+$("iceB").onclick=()=>change(d=>{if($("iceB").dataset.m==="undo")delete d.ice;else{d.ice=1;toast("🍨 楽しんでください！")}});
+$("copySum").onclick=async()=>{const d=db.days[key(cur)]||{},t=tot(d);
+ const s=`【${md(cur)}】体重${d.weight??"—"}kg 体脂肪${d.fat??"—"}% 筋肉${d.muscle??"—"} HRV${d.hrv??"—"} 心拍${d.rhr??"—"} 睡眠${d.sleep??"—"}h 歩数${d.steps??"—"}\n食事：${(d.items||[]).map(i=>i.m+":"+i.n).join("、")||"—"}\n合計${t.k}kcal P${t.p} 糖${t.c} ⭐${stars(d)}`;
+ try{await navigator.clipboard.writeText(s);toast("コピーしました。チャットに貼り付けてください")}catch(e){$("io").value=s;toast("グラフ画面の枠に表示しました")}};
+
+function renderToday(){const k=key(cur),d=db.days[k]||{items:[],checks:{}},t0=T0();
+ $("dLabel").textContent=(+cur===+t0?"今日 ":"")+md(cur)+"（"+"日月火水木金土"[cur.getDay()]+"）";
+ FIELDS.forEach(f=>{if(document.activeElement!==$(f))$(f).value=d[f]??""});
+ const w=d.weight??lastOf("weight"),f=d.fat??lastOf("fat");
+ $("sW").textContent=w!=null?w.toFixed(1)+"kg":"—";$("sWg").textContent=w==null?"70kgまで":w<=70?"70kg達成！":"70kgまで あと"+(w-70).toFixed(1)+"kg";
+ $("sF").textContent=f!=null?f.toFixed(1)+"%":"—";$("sFg").textContent=f==null?"15%まで":f<=15?"15%達成！":"15%まで あと"+(f-15).toFixed(1)+"pt";
+ const g=$("gym");if(d.hrv==null&&d.rhr==null){g.textContent="体調を入れるとジムの日か判定します";g.style.color=""}
+ else if(gymGo(d)){g.textContent="💪 今日はジムGO";g.style.color="var(--ok)"}else{g.textContent="🚶 今日は歩く日＋自重3分";g.style.color="var(--wa)"}
+ $("starsToday").textContent="⭐"+stars(d)+" / 8";
+ const t=tot(d);$("tK").textContent=t.k.toLocaleString();$("tP").textContent=t.p+"g";$("tC").textContent=t.c+"g";
+ const bw=(i,v,m,o)=>{$(i).style.width=Math.min(100,v/m*100)+"%";$(i).classList.toggle("ov",o)};bw("bK",t.k,1800,t.k>2000);bw("bP",t.p,130,false);bw("bC",t.c,130,t.c>130);
+ $("items").innerHTML=(d.items||[]).map((i,n)=>`<div class="it"><span>${esc(i.m)}｜${esc(i.n)} <span class="mu">${i.k}kcal</span></span><button data-i="${n}" aria-label="${esc(i.n)}を消す">消す</button></div>`).join("")||(d.kcal?`<div class="mu">この日は ${d.kcal.toLocaleString()}kcal（Claudeの記録より）</div>`:"");
+ CK.forEach(([id])=>{const v=!!(d.checks||{})[id];$("c_"+id).checked=v;$("l_"+id).classList.toggle("on",v)});
+ const wm=monday(cur);let used=null;for(let i=0;i<7;i++){const x=new Date(wm);x.setDate(x.getDate()+i);if((db.days[key(x)]||{}).ice)used=x}
+ const ib=$("iceB");if(used){$("iceT").textContent=md(used)+"に使いました。来週の月曜からまた使えます。";ib.hidden=+used!==+cur;ib.textContent="取り消す";ib.dataset.m="undo"}
+ else{$("iceT").textContent="今週はまだ使っていません。食べる日に押すと⭐が減りません。";ib.hidden=false;ib.textContent="🍨 今日アイスを食べる";ib.dataset.m="use"}
+ renderFoods()}
+
+/* stamps */
+const LV=[[0,"ビギナー"],[50,"ブロンズ"],[150,"シルバー"],[300,"ゴールド"],[500,"プラチナ"],[800,"マッチョ"]];
+function wscore(m){let s=0,n=0;for(let i=0;i<7;i++){const x=new Date(m);x.setDate(x.getDate()+i);if(x>T0())break;const d=db.days[key(x)];if(has(d)){s+=stars(d);n++}}return{v:n?Math.round(s/(n*8)*100):null,n}}
+function renderStamp(){const t0=T0(),ks=Object.keys(db.days),all=ks.reduce((a,k)=>a+stars(db.days[k]),0);
+ $("kT").textContent=stars(db.days[key(t0)]);$("kA").textContent=all;
+ let lv=LV[0],nx=null;LV.forEach((l,i)=>{if(all>=l[0]){lv=l;nx=LV[i+1]||null}});$("lv").textContent="レベル："+lv[1];$("kN").textContent=nx?nx[1]+"まで"+(nx[0]-all):"最高レベル！";
+ let s=0;const d=new Date(t0);if(!has(db.days[key(d)]))d.setDate(d.getDate()-1);while(has(db.days[key(d)])){s++;d.setDate(d.getDate()-1)}$("kS").textContent=s+"日";
+ const m0=monday(t0);m0.setDate(m0.getDate()-28);let h="月火水木金土日".split("").map(x=>`<div class="h">${x}</div>`).join("");
+ for(let i=0;i<35;i++){const x=new Date(m0);x.setDate(x.getDate()+i);const r=db.days[key(x)],st=stars(r);const l=!has(r)?"":st>=6?"l3":st>=4?"l2":"l1";
+  h+=`<div class="c ${l} ${x>t0?"fu":""} ${+x===+t0?"td":""}"><span>${md(x)}</span><b>${has(r)?"⭐"+st:"·"}</b></div>`}
+ $("cal").innerHTML=h;
+ const cm=monday(t0),ws=[];for(let i=7;i>=0;i--){const x=new Date(cm);x.setDate(x.getDate()-7*i);ws.push([x,wscore(x)])}
+ const[nm,nw]=ws[7],pv=ws[6][1],e=new Date(nm);e.setDate(e.getDate()+6);
+ $("wR").textContent=md(nm)+"〜"+md(e);$("wN").textContent=nw.v??"—";$("wC").textContent="記録した日 "+nw.n+"日";
+ const D=$("wD");if(nw.v!=null&&pv.v!=null){const g=nw.v-pv.v;D.textContent="先週より "+(g>=0?"+":"")+g+"点";D.style.color=g>=0?"var(--ok)":"var(--bd)"}else{D.textContent="先週 "+(pv.v??"—")+"点";D.style.color="var(--mu)"}
+ $("wk").innerHTML=ws.map(([x,w],i)=>`<div class="${i===7?"now":""}"><b>${w.v??"—"}</b><i style="height:${w.v?Math.max(4,w.v):2}%"></i><span>${md(x)}</span></div>`).join("")}
+
+/* graphs */
+function gW(){const svg=$("gW"),W=svg.clientWidth||340,H=220,L=36,R=36,T=12,B=24;const ks=Object.keys(db.days).sort().filter(k=>db.days[k].weight!=null||db.days[k].fat!=null).slice(-45);
+ if(!ks.length){svg.innerHTML=`<text x="${W/2}" y="110" text-anchor="middle">体重を入れるとグラフになります</text>`;return}
+ const x0=parse(ks[0]),x1=T0(),span=Math.max(1,(x1-x0)/864e5),x=k=>L+(W-L-R)*((parse(k)-x0)/864e5)/span;
+ const wy=v=>T+(H-T-B)*(78-v)/(78-69),fy=v=>T+(H-T-B)*(24-v)/(24-14);let g="";
+ [70,72,74,76,78].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${wy(v)}" y2="${wy(v)}" stroke="var(--ln)"/><text x="${L-4}" y="${wy(v)+4}" text-anchor="end">${v}</text>`);
+ [15,18,21,24].forEach(v=>g+=`<text x="${W-R+4}" y="${fy(v)+4}">${v}%</text>`);
+ g+=`<line x1="${L}" x2="${W-R}" y1="${wy(70)}" y2="${wy(70)}" stroke="var(--te)" stroke-dasharray="5 4"/><line x1="${L}" x2="${W-R}" y1="${fy(15)}" y2="${fy(15)}" stroke="var(--go)" stroke-dasharray="5 4"/>`;
+ const pl=(f,y,c)=>{const p=ks.filter(k=>db.days[k][f]!=null).map(k=>x(k).toFixed(1)+","+y(Math.max(f==="weight"?69:14,Math.min(f==="weight"?78:24,db.days[k][f]))).toFixed(1));if(p.length)g+=`<polyline points="${p.join(" ")}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`};
+ pl("weight",wy,"var(--te)");pl("fat",fy,"var(--go)");
+ [ks[0],ks[ks.length-1]].forEach((k,i)=>g+=`<text x="${x(k)}" y="${H-6}" text-anchor="${i?"end":"start"}">${md(parse(k))}</text>`);svg.innerHTML=g}
+function gK(){const svg=$("gK"),W=svg.clientWidth||340,H=190,L=40,R=8,T=10,B=22,mx=3000,t0=T0(),bw=(W-L-R)/14,y=v=>T+(H-T-B)*(1-Math.min(v,mx)/mx);let g="";
+ [0,1000,2000,3000].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+ for(let i=0;i<14;i++){const x=new Date(t0);x.setDate(x.getDate()-13+i);const k=tot(db.days[key(x)]).k,cx=L+bw*i;
+  if(k)g+=`<rect x="${cx+bw*.15}" y="${y(k)}" width="${bw*.7}" height="${y(0)-y(k)}" rx="3" fill="${k>2000?"var(--wa)":"var(--te)"}"/>`;if((i%3===0&&i<12)||i===13)g+=`<text x="${cx+bw/2}" y="${H-6}" text-anchor="middle">${md(x)}</text>`}
+ g+=`<line x1="${L}" x2="${W-R}" y1="${y(1800)}" y2="${y(1800)}" stroke="var(--go)" stroke-width="2" stroke-dasharray="6 5"/>`;svg.innerHTML=g}
+$("exp").onclick=async()=>{const s=JSON.stringify(db);$("io").value=s;try{await navigator.clipboard.writeText(s);toast("コピーしました")}catch(e){toast("下の枠の文字を長押しでコピーしてください")}};
+$("imp").onclick=()=>{try{const o=JSON.parse($("io").value);if(!o||!o.days)throw 0;db=o;save();renderAll();toast("復元しました")}catch(e){toast("データの形が正しくありません")}};
+
+/* nav */
+let view="today";document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));["today","stamp","graph"].forEach(v=>$("v-"+v).hidden=v!==view);renderAll();scrollTo(0,0)});
+function renderAll(){renderToday();renderStamp();if(view==="graph"){gW();gK()}}
+const ro=new ResizeObserver(()=>{if(view==="graph"){gW();gK()}});ro.observe($("gW"));
+renderAll();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body></html>
